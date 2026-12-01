@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Um espaço anônimo para colocar pensamentos em palavras.">
+  <title>confessions — diga o que não consegue dizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Confessions início"><span class="brand-mark">c.</span><span>confessions<span class="brand-dot">.</span></span></a>
+    <nav><a href="#mural">Mural</a><a href="#sobre">Sobre</a></nav>
+    <button class="write-top" id="openComposer">Escrever <span>↗</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span> UM ESPAÇO SEM JULGAMENTOS</div>
+      <h1>Às vezes, tudo que<br>você precisa é <em>soltar.</em></h1>
+      <p>Palavras que ficaram presas. Pensamentos que nunca saíram.<br>Compartilhe anonimamente — ou apenas leia e encontre companhia.</p>
+      <button class="primary-button" id="heroWrite">Deixar uma confissão <span>↗</span></button>
+      <div class="hero-note"><span class="lock">⌑</span> Sem cadastro · Sem nome · Sua voz, no seu tempo</div>
+      <div class="hero-decoration">“</div>
+    </section>
+
+    <section class="wall-section" id="mural">
+      <div class="section-heading">
+        <div><div class="eyebrow muted">O QUE ESTÁ NO AR</div><h2>Mural <span>anônimo</span></h2></div>
+        <div class="wall-count" id="wallCount">0 pensamentos</div>
+      </div>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar confissões">
+          <button class="filter active" data-filter="recentes">Recentes</button>
+          <button class="filter" data-filter="populares">Populares</button>
+          <button class="filter" data-filter="todas">Todas</button>
+        </div>
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Procurar no mural..." aria-label="Procurar confissões"></label>
+      </div>
+      <div class="confession-grid" id="confessionGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">✳</div><h3>O silêncio também diz algo.</h3><p>Ainda não há confissões por aqui. Seja a primeira pessoa a escrever.</p>
+        <button class="text-button" id="emptyWrite">Escrever a primeira →</button>
+      </div>
+      <div class="load-row"><span>Este mural começa com você.</span></div>
+    </section>
+
+    <section class="quote-band" id="sobre">
+      <span class="quote-mark">“</span>
+      <p>Você não precisa ter tudo resolvido<br>para colocar em palavras.</p>
+      <span class="quote-caption">UM LUGAR PARA SER HUMANO.</span>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">c.</span><span>confessions<span class="brand-dot">.</span></span></a><span>Feito para ouvir, não para julgar.</span><a href="#sobre">Sobre o projeto ↑</a></footer>
+
+  <dialog id="composer" class="composer">
+    <form id="confessionForm">
+      <div class="modal-head"><div><div class="eyebrow muted">SEU ESPAÇO</div><h2>Coloque pra fora<span>.</span></h2></div><button type="button" class="close-button" id="closeComposer" aria-label="Fechar">×</button></div>
+      <label class="field-label" for="confessionText">O que está passando pela sua cabeça?</label>
+      <textarea id="confessionText" maxlength="500" placeholder="Pode escrever. Ninguém precisa saber que foi você..." required></textarea>
+      <div class="field-meta"><span>Não inclua nomes, telefones ou dados pessoais.</span><span id="charCount">0/500</span></div>
+      <label class="field-label" for="category">Escolha uma atmosfera</label>
+      <select id="category">
+        <option value="Desabafo">Desabafo</option><option value="Amor">Amor</option><option value="Saudade">Saudade</option><option value="Pensamento">Pensamento</option><option value="Esperança">Esperança</option>
+      </select>
+      <div class="privacy-note"><span>⌑</span><p><strong>Publicação anônima.</strong> Esta versão salva as confissões apenas neste navegador, não em um servidor público.</p></div>
+      <button class="primary-button submit-button" type="submit">Publicar confissão <span>↗</span></button>
+      <p class="form-error" id="formError" role="alert"></p>
+    </form>
+  </dialog>
+
+  <dialog id="reportDialog" class="composer report-dialog">
+    <form id="reportForm"><div class="modal-head"><div><div class="eyebrow muted">CUIDADO COM O MURAL</div><h2>Reportar post<span>.</span></h2></div><button type="button" class="close-button" id="closeReport">×</button></div>
+      <p class="report-copy">Por que esta publicação deveria ser revista?</p>
+      <select id="reportReason"><option>Assédio ou ameaça</option><option>Informação pessoal</option><option>Discurso de ódio</option><option>Conteúdo perigoso</option><option>Outro motivo</option></select>
+      <button class="primary-button submit-button" type="submit">Enviar denúncia</button>
+      <p class="form-error" id="reportMessage" role="status"></p>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
